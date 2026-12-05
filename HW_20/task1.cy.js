@@ -33,7 +33,7 @@ describe('Registration form requirements', () => {
     cy.url().should('include', '/panel');
   }
 
-  // Допоміжна функція, щоб швидко заповнити форму валідними даними
+
   function fillValidForm(email) {
     cy.get(nameInput).clear().type('John');
     cy.get(lastNameInput).clear().type('Doe');
@@ -52,12 +52,12 @@ describe('Registration form requirements', () => {
     cy.contains('button', 'Sign up').click();
   });
 
-  // --- Заголовок ---
+ 
   it('Відображається текст "Registration"', () => {
     cy.contains('Registration').should('be.visible');
   });
 
-  // --- Успішна реєстрація та кнопка Register ---
+  
   it('Кнопка Register вимкнена, коли форма порожня', () => {
     cy.get(registerBtn).should('be.disabled');
   });
@@ -74,12 +74,12 @@ it('Створення акаунту і вхід у систему через U
     const uniqueEmail = `user_${Date.now()}@example.com`;
     const userPassword = 'Password1';
 
-    // 1. Реєструємо нового користувача
+    
     fillValidForm(uniqueEmail, userPassword);
     cy.get(registerBtn).should('not.be.disabled').click();
     cy.url().should('include', '/panel');
 
-    // 2. Повертаємось на сторінку та логінимось створеним користувачем
+  
     cy.visit('https://qauto.forstudy.space/',{
           auth:{
                 username:"guest",
@@ -92,7 +92,7 @@ it('Створення акаунту і вхід у систему через U
     cy.contains('button', 'Logout').should('be.visible');
   });
   
-  // --- Field "Name" ---
+
   it('Name: порожнє поле показує помилку і червону рамку', () => {
     cy.get(nameInput).focus().blur();
 
@@ -119,7 +119,7 @@ it('Створення акаунту і вхід у систему через U
     cy.get(registerBtn).should('be.disabled');
   });
 
-  // --- Field "Last name" ---
+
   it('Last name: порожнє поле показує помилку і червону рамку', () => {
     cy.get(lastNameInput).focus().blur();
 
@@ -146,7 +146,7 @@ it('Створення акаунту і вхід у систему через U
     cy.get(registerBtn).should('be.disabled');
   });
 
-  // --- Field "Email" ---
+
   it('Email: порожнє поле показує помилку і червону рамку', () => {
     cy.get(emailInput).focus().blur();
 
@@ -163,7 +163,7 @@ it('Створення акаунту і вхід у систему через U
     cy.get(registerBtn).should('be.disabled');
   });
 
-  // --- Field "Password" ---
+
   it('Password: порожнє поле показує помилку і червону рамку', () => {
     cy.get(passwordInput).focus().blur();
 
@@ -182,7 +182,7 @@ it('Створення акаунту і вхід у систему через U
     cy.get(registerBtn).should('be.disabled');
   });
 
-  // --- Field "Re-enter password" ---
+ 
   it('Re-enter password: порожнє поле показує помилку і червону рамку', () => {
     cy.get(rePasswordInput).focus().blur();
 
